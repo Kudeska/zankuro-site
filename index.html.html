@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZANKURO | YouTube Channel</title>
+    <!-- Подключаем красивые шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-neon: #a200ff; /* Фиолетовый неон */
+            --secondary-neon: #00e5ff; /* Голубой неон */
+            --bg-dark: #050b14;
+            --text-light: #f0f0f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Noto Sans JP', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- ФОН И АТМОСФЕРА --- */
+        .background-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden;
+        }
+
+        /* Луна */
+        .moon {
+            position: absolute; top: 5%; left: 50%; transform: translateX(-50%);
+            width: 30vw; height: 30vw; max-width: 400px; max-height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fffbe6 0%, #ffe4b5 40%, #dcb 100%);
+            box-shadow: 0 0 60px 20px rgba(255, 230, 200, 0.3), inset -20px -20px 50px rgba(0,0,0,0.2);
+            opacity: 0.9;
+        }
+
+        /* Горы (SVG рисунок) */
+        .mountains {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 60%;
+            background: linear-gradient(to top, #02040a 0%, transparent 100%), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500"><path d="M0,500 L0,300 Q150,200 300,350 T600,250 T1000,350 L1000,500 Z" fill="%23111a2b"/><path d="M0,500 L0,400 Q200,300 400,420 T800,320 T1000,450 L1000,500 Z" fill="%230a101c"/></svg>');
+            background-size: cover; background-position: bottom;
+        }
+
+        /* Река внизу */
+        .river {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 20%;
+            background: linear-gradient(to top, #001a33 0%, transparent 100%);
+            filter: blur(2px);
+        }
+
+        /* Падающие лепестки сакуры */
+        .petal {
+            position: absolute; background: #ffb7c5; border-radius: 100% 0 100% 0;
+            opacity: 0.8; pointer-events: none; animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(50px); opacity: 0; }
+        }
+
+        /* --- ШАПКА САЙТА --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 2rem 5%; backdrop-filter: blur(5px); border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .logo {
+            font-family: 'Bangers', cursive; font-size: 2rem; letter-spacing: 2px;
+            color: #fff; text-shadow: 0 0 10px var(--primary-neon);
+        }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav a {
+            color: #ccc; text-decoration: none; font-weight: 700; transition: color 0.3s;
+            text-transform: uppercase; font-size: 0.9rem;
+        }
+        nav a:hover { color: var(--secondary-neon); text-shadow: 0 0 8px var(--secondary-neon); }
+
+        /* --- ГЛАВНАЯ ЧАСТЬ --- */
+        main {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 80vh; padding: 2rem; position: relative;
+        }
+
+        /* Заголовок ZANKURO */
+        .hero-title {
+            font-family: 'Bangers', cursive; font-size: clamp(4rem, 10vw, 8rem);
+            color: transparent; -webkit-text-stroke: 2px var(--primary-neon);
+            text-shadow: 0 0 20px var(--primary-neon), 0 0 40px var(--primary-neon), 0 0 80px var(--secondary-neon);
+            margin-bottom: 2rem; position: relative; z-index: 10; animation: pulseGlow 3s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            from { text-shadow: 0 0 20px var(--primary-neon), 0 0 40px var(--primary-neon); }
+            to { text-shadow: 0 0 30px var(--primary-neon), 0 0 60px var(--primary-neon), 0 0 10px var(--secondary-neon); }
+        }
+
+        /* Персонажи (Заглушки) */
+        .characters-wrapper {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            width: 100%; max-width: 1200px; height: 60vh; position: relative; margin-top: 2rem;
+        }
+        .character {
+            width: 40%; height: 100%; background-size: contain; background-repeat: no-repeat;
+            background-position: bottom center; filter: drop-shadow(0 0 20px rgba(0,0,0,0.8));
+            transition: transform 0.3s ease;
+        }
+        /* Здесь стоят временные картинки. Чтобы поставить своих персонажей, замени ссылки внутри url('...') */
+        .char-left {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><rect x="50" y="50" width="100" height="250" rx="20" fill="%232a3b55" stroke="%23a200ff" stroke-width="2"/><circle cx="100" cy="100" r="30" fill="%23fff"/><text x="100" y="110" font-family="sans-serif" font-size="20" text-anchor="middle" fill="%23333">Left Char</text></svg>');
+            transform-origin: bottom right;
+        }
+        .char-right {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><rect x="50" y="50" width="100" height="250" rx="20" fill="%232a3b55" stroke="%2300e5ff" stroke-width="2"/><circle cx="100" cy="100" r="30" fill="%23fff"/><text x="100" y="110" font-family="sans-serif" font-size="20" text-anchor="middle" fill="%23333">Right Char</text></svg>');
+            transform-origin: bottom left;
+        }
+        .characters-wrapper:hover .char-left { transform: scale(1.05) translateX(10px); }
+        .characters-wrapper:hover .char-right { transform: scale(1.05) translateX(-10px); }
+
+        /* --- КАРТОЧКИ С ИНФОРМАЦИЕЙ --- */
+        .content-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem; width: 100%; max-width: 1200px; margin: 4rem auto; padding: 0 2rem;
+            position: relative; z-index: 10;
+        }
+        .card {
+            background: rgba(10, 16, 28, 0.7); border: 1px solid rgba(162, 0, 255, 0.3);
+            border-radius: 12px; padding: 1.5rem; backdrop-filter: blur(10px);
+            transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .card:hover {
+            transform: translateY(-5px); border-color: var(--secondary-neon);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+        }
+        .card h3 {
+            font-family: 'Bangers', cursive; font-size: 1.5rem; margin-bottom: 1rem; color: var(--secondary-neon);
+        }
+        .card p { line-height: 1.6; color: #aaa; font-size: 0.95rem; }
+
+        /* КНОПКА YOUTUBE */
+        .btn {
+            display: inline-block; margin-top: 1rem; padding: 0.8rem 1.5rem;
+            background: linear-gradient(45deg, var(--primary-neon), #6a00ff);
+            color: white; text-decoration: none; border-radius: 30px;
+            font-weight: bold; text-transform: uppercase; letter-spacing: 1px;
+            transition: all 0.3s; border: none; cursor: pointer;
+        }
+        .btn:hover {
+            background: linear-gradient(45deg, var(--secondary-neon), #00b8cc);
+            box-shadow: 0 0 15px var(--secondary-neon); transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center; padding: 2rem; background: rgba(0,0,0,0.8);
+            margin-top: 4rem; border-top: 1px solid rgba(255,255,255,0.1); color: #666; font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .characters-wrapper { flex-direction: column; align-items: center; height: auto; gap: 2rem; }
+            .character { width: 80%; height: 300px; }
+            .hero-title { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фон -->
+    <div class="background-container" id="bg-container">
+        <div class="moon"></div>
+        <div class="mountains"></div>
+        <div class="river"></div>
+    </div>
+
+    <header>
+        <div class="logo">ZANKURO</div>
+        <nav>
+            <ul>
+                <li><a href="#videos">Видео</a></li>
+                <li><a href="#about">О канале</a></li>
+                <li><a href="#community">Сообщество</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="hero-title">ZANKURO</h1>
+        
+        <div class="characters-wrapper">
+            <div class="character char-left" aria-label="Левый персонаж"></div>
+            <div class="character char-right" aria-label="Правый персонаж"></div>
+        </div>
+
+        <div class="content-grid">
+            <section class="card" id="videos">
+                <h3>Новые Выпуски</h3>
+                <p>Смотрите последние стримы, обзоры игр и аниме-реакции. Погрузитесь в мир Zankuro вместе с нами.</p>
+                <!-- ТВОЯ ССЫЛКА НА ЮТУБ ЗДЕСЬ -->
+                <a href="https://www.youtube.com/@0_Zankuro_0" target="_blank" class="btn">Смотреть на YouTube</a>
+            </section>
+
+            <section class="card" id="about">
+                <h3>О Канале</h3>
+                <p>Добро пожаловать в ночное царство. Здесь мы обсуждаем японскую культуру, играем в RPG и делимся атмосферными моментами под светом луны.</p>
+            </section>
+
+            <section class="card" id="community">
+                <h3>Присоединяйся</h3>
+                <p>Стань частью нашего клана. Общайся в Discord, участвуй в розыгрышах мерча и получай доступ к эксклюзивному контенту.</p>
+                <a href="#" class="btn">Вступить в Discord</a>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 ZANKURO Channel. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Скрипт для создания падающих лепестков
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('bg-container');
+            const petalCount = 30;
+            for (let i = 0; i < petalCount; i++) { createPetal(); }
+
+            function createPetal() {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                const size = Math.random() * 10 + 5;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                petal.style.left = `${Math.random() * 100}vw`;
+                const duration = Math.random() * 5 + 5;
+                const delay = Math.random() * 5;
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${delay}s`;
+                container.appendChild(petal);
+            }
+        });
+    </script>
+</body>
+</html>
